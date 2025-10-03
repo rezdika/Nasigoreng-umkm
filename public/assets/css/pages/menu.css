@@ -1,0 +1,314 @@
+#login-modal {
+    backdrop-filter: blur(4px);
+}
+
+#login-modal .bg-white {
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive Design for Menu Page */
+@media (max-width: 1024px) {
+    .hero-section {
+        min-height: 60vh;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-section p {
+        font-size: 1rem;
+    }
+    
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .xl\:grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 50vh;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .hero-section p {
+        font-size: 0.875rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .hero-section .max-w-lg {
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+    
+    .hero-section input {
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        font-size: 1rem;
+    }
+    
+    /* Filter Section */
+    .py-8 {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    
+    .flex-col {
+        gap: 1rem;
+    }
+    
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    .filter-btn i {
+        display: none;
+    }
+    
+    /* Grid Layout */
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .md\:grid-cols-2 {
+        grid-template-columns: 1fr;
+    }
+    
+    .lg\:grid-cols-3 {
+        grid-template-columns: 1fr;
+    }
+    
+    .xl\:grid-cols-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Product Cards */
+    .product-card {
+        margin-bottom: 1rem;
+    }
+    
+    .product-image-container {
+        height: 200px;
+    }
+    
+    .product-card .p-6 {
+        padding: 1rem;
+    }
+    
+    .product-card h3 {
+        font-size: 1.125rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .product-card .text-2xl {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Category Headers */
+    .text-3xl {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .mb-16 {
+        margin-bottom: 2rem;
+    }
+    
+    .mb-12 {
+        margin-bottom: 1.5rem;
+    }
+    
+    /* Modal Responsive */
+    #product-modal .max-w-2xl {
+        max-width: 95%;
+        margin: 1rem;
+    }
+    
+    #product-modal .p-6 {
+        padding: 1rem;
+    }
+    
+    #login-modal .max-w-md {
+        max-width: 95%;
+        margin: 1rem;
+    }
+    
+    #login-modal .p-8 {
+        padding: 1.5rem;
+    }
+    
+    /* Order Summary */
+    #order-summary .py-4 {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+    
+    #order-summary .px-8 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    #order-summary .py-3 {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+    
+    /* Empty State */
+    #empty-state .py-16 {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    
+    #empty-state .text-6xl {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    #empty-state .text-2xl {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .hero-section h1 {
+        font-size: 1.75rem;
+    }
+    
+    .hero-section input {
+        padding: 0.5rem 0.75rem 0.5rem 2rem;
+        font-size: 0.875rem;
+    }
+    
+    .filter-btn {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.75rem;
+    }
+    
+    .product-image-container {
+        height: 150px;
+    }
+    
+    .product-card .p-6 {
+        padding: 0.75rem;
+    }
+    
+    .product-card h3 {
+        font-size: 1rem;
+    }
+    
+    .product-card .text-2xl {
+        font-size: 1.125rem;
+    }
+    
+    .py-12 {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    
+    .text-3xl {
+        font-size: 1.25rem;
+    }
+    
+    .icon-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+    
+    .icon-btn i {
+        font-size: 0.75rem;
+    }
+}
+
+/* Product Card Hover Effects */
+.product-card {
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.product-overlay {
+    transition: all 0.3s ease;
+}
+
+.icon-btn {
+    transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Filter Button Styles */
+.filter-btn {
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.filter-btn:hover {
+    transform: translateY(-1px);
+}
+
+.filter-btn.active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(96, 63, 38, 0.2);
+}
+
+/* Modal Positioning */
+#product-modal,
+#login-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* Smooth Animations */
+.menu-item {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
