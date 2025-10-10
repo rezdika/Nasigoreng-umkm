@@ -70,7 +70,7 @@
                     <i class="fas fa-money-bill text-amber-700 text-xl"></i>
                 </div>
                 <div class="ml-4">
-                    <p class="text-sm font-medium text-amber-700">Total Nilai Stok</p>
+                    <p class="text-sm font-medium text-amber-700">Total Harga Stok</p>
                     <p class="text-2xl font-bold text-amber-900">Rp {{ number_format($ingredients->sum(function($item) { return $item->stock_quantity * $item->cost_per_unit; }), 0, ',', '.') }}</p>
                 </div>
             </div>
@@ -188,7 +188,7 @@
                         <th class="px-6 py-3 text-left text-xs font-medium text-amber-800 uppercase tracking-wider">Stok</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-amber-800 uppercase tracking-wider">Satuan</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-amber-800 uppercase tracking-wider">Harga/Satuan</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-amber-800 uppercase tracking-wider">Total Nilai</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-amber-800 uppercase tracking-wider">Total Harga</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-amber-800 uppercase tracking-wider">Aksi</th>
                     </tr>
                 </thead>

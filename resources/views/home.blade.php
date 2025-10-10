@@ -9,10 +9,14 @@
 
 @section('content')
 <!-- Hero Section -->
-<section class="hero-section min-h-screen flex items-center relative overflow-hidden" style="background-image: url('{{ asset('assets/images/banner-beranda.png') }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+<section class="hero-section min-h-screen flex items-center relative overflow-hidden">
+    <!-- Video Background -->
+    <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover z-0">
+        <source src="{{ asset('assets/media/nasigoreng-cinematic.mp4') }}" type="video/mp4">
+    </video>
     <!-- Background overlay for better text readability -->
-    <div class="absolute inset-0 bg-black bg-opacity-40 backdrop-blur-sm z-0"></div>
-    <div class="container mx-auto px-4 relative z-10">
+    <div class="absolute inset-0 bg-black bg-opacity-50 z-10"></div>
+    <div class="container mx-auto px-4 relative z-20">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
             <!-- Left Content -->
             <div class="text-white">

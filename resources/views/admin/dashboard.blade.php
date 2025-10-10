@@ -4,6 +4,97 @@
 @section('page-title', 'Dashboard')
 
 @push('admin-scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Chart data from backend
+const weeklyData = @json($weeklyRevenue);
+const monthlyData = @json($monthlyRevenue);
+const yearlyData = @json($yearlyRevenue);
+
+// Chart configuration
+const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            display: false
+        }
+    },
+    scales: {
+        y: {
+            beginAtZero: true,
+            ticks: {
+                callback: function(value) {
+                    return 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
+                }
+            }
+        }
+    }
+};
+
+// Weekly Chart
+const weeklyCtx = document.getElementById('weeklyChart').getContext('2d');
+new Chart(weeklyCtx, {
+    type: 'line',
+    data: {
+        labels: weeklyData.map(item => item.date),
+        datasets: [{
+            label: 'Pendapatan',
+            data: weeklyData.map(item => item.revenue),
+            borderColor: '#d97706',
+            backgroundColor: 'rgba(217, 119, 6, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: chartOptions
+});
+
+// Monthly Chart
+const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+new Chart(monthlyCtx, {
+    type: 'bar',
+    data: {
+        labels: monthlyData.map(item => item.month),
+        datasets: [{
+            label: 'Pendapatan',
+            data: monthlyData.map(item => item.revenue),
+            backgroundColor: '#d97706',
+            borderColor: '#92400e',
+            borderWidth: 1
+        }]
+    },
+    options: chartOptions
+});
+
+// Yearly Chart
+const yearlyCtx = document.getElementById('yearlyChart').getContext('2d');
+new Chart(yearlyCtx, {
+    type: 'bar',
+    data: {
+        labels: yearlyData.map(item => item.year),
+        datasets: [{
+            label: 'Pendapatan',
+            data: yearlyData.map(item => item.revenue),
+            backgroundColor: '#d97706',
+            borderColor: '#92400e',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        ...chartOptions,
+        scales: {
+            ...chartOptions.scales,
+            x: {
+                ticks: {
+                    maxRotation: 0
+                }
+            }
+        }
+    }
+});
+</script>
 <script src="{{ asset('assets/js/pages/admin-dashboard.js') }}"></script>
 @endpush
 
@@ -71,6 +162,39 @@
     </div>
 </div>
 
+<!-- Revenue Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <!-- Weekly Revenue Chart -->
+    <div class="bg-white rounded-2xl shadow-sm border border-amber-200">
+        <div class="px-6 py-4 border-b border-amber-200 bg-amber-50">
+            <h3 class="text-lg font-medium text-amber-900">Pendapatan Mingguan (7 Hari Terakhir)</h3>
+        </div>
+        <div class="p-6">
+            <canvas id="weeklyChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Monthly Revenue Chart -->
+    <div class="bg-white rounded-2xl shadow-sm border border-amber-200">
+        <div class="px-6 py-4 border-b border-amber-200 bg-amber-50">
+            <h3 class="text-lg font-medium text-amber-900">Pendapatan Bulanan (12 Bulan Terakhir)</h3>
+        </div>
+        <div class="p-6">
+            <canvas id="monthlyChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Yearly Revenue Chart -->
+<div class="bg-white rounded-2xl shadow-sm border border-amber-200 mb-8">
+    <div class="px-6 py-4 border-b border-amber-200 bg-amber-50">
+        <h3 class="text-lg font-medium text-amber-900">Pendapatan Tahunan (5 Tahun Terakhir)</h3>
+    </div>
+    <div class="p-6">
+        <canvas id="yearlyChart" width="400" height="200"></canvas>
+    </div>
+</div>
+
 <!-- Recent Orders -->
 <div class="bg-white rounded-2xl shadow-sm border border-amber-200">
     <div class="px-6 py-4 border-b border-amber-200 bg-amber-50">
@@ -119,7 +243,7 @@
                         @include('partials.status-badge', ['status' => $order->status])
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-amber-700">
-                        {{ $order->created_at->format('d/m/Y H:i') }}
+                        {{ $order->created_at->setTimezone('Asia/Jakarta')->format('d/m/Y H:i') }}
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <a href="{{ route('admin.orders.show', $order) }}" 

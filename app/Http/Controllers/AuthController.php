@@ -92,7 +92,7 @@ class AuthController extends Controller
     /**
      * Handle Google OAuth callback
      */
-    public function handleGoogleCallback()
+    public function handleGoogleCallback(Request $request)
     {
         try {
             $googleUser = Socialite::driver('google')->user();
@@ -106,6 +106,7 @@ class AuthController extends Controller
                 ]);
                 
                 Auth::login($existingUser);
+                $request->session()->regenerate();
                 
                 if ($existingUser->is_admin) {
                     return redirect()->route('admin.dashboard')
@@ -117,22 +118,20 @@ class AuthController extends Controller
                                    ->with('success', 'Login berhasil! Selamat datang ' . $existingUser->name);
                 }
             } else {
-                // User baru, buat akun tapi tidak login otomatis
-                User::create([
+                // User baru, buat akun dan login otomatis
+                $newUser = User::create([
                     'name' => $googleUser->getName(),
                     'email' => $googleUser->getEmail(),
                     'google_id' => $googleUser->getId(),
                     'is_admin' => false
                 ]);
                 
-                $intendedUrl = session('url.intended');
-                $loginUrl = route('login');
-                if ($intendedUrl) {
-                    $loginUrl .= '?intended=' . urlencode($intendedUrl);
-                }
+                Auth::login($newUser);
+                $request->session()->regenerate();
                 
-                return redirect($loginUrl)
-                               ->with('success', 'Akun Google berhasil didaftarkan! Silakan login dengan akun Anda.');
+                $intendedUrl = session()->pull('url.intended', route('home'));
+                return redirect($intendedUrl)
+                               ->with('success', 'Akun Google berhasil dibuat dan login berhasil! Selamat datang ' . $newUser->name);
             }
             
         } catch (\Exception $e) {

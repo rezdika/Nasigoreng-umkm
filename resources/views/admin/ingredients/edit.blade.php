@@ -76,9 +76,9 @@
                     </div>
                 </div>
 
-                <div class="flex justify-end mt-8 pt-6 border-t border-gray-200">
-                    <button type="submit" class="bg-primary text-white px-8 py-3 rounded-xl font-semibold hover:bg-secondary transition-colors text-lg">
-                        <i class="fas fa-save mr-2"></i>Update Bahan
+                <div class="flex justify-end mt-8 pt-6 border-t border-amber-200">
+                    <button type="submit" class="bg-gradient-to-r from-amber-600 to-amber-700 text-white px-8 py-3 rounded-xl font-semibold hover:from-amber-700 hover:to-amber-800 transition-all text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        <i class="fas fa-save mr-2"></i>Update Bahan Baku
                     </button>
                 </div>
             </form>

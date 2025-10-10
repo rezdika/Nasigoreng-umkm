@@ -90,23 +90,25 @@ class OrderController extends Controller
             'cancellation_reason' => 'required|string|max:500'
         ]);
 
-        // Kembalikan stok produk
-        foreach ($order->orderItems as $item) {
-            $product = Product::find($item->product_id);
-            if ($product) {
-                $product->increment('stock', $item->quantity);
-                
-                // Set produk tersedia kembali jika stok > 0
-                if ($product->stock > 0) {
-                    $product->update(['is_available' => true]);
+        \DB::transaction(function () use ($order, $request) {
+            // Kembalikan stok produk
+            foreach ($order->orderItems as $item) {
+                $product = Product::where('id', $item->product_id)->lockForUpdate()->first();
+                if ($product) {
+                    $product->increment('stock', $item->quantity);
+                    
+                    // Set produk tersedia kembali jika stok > 0
+                    if ($product->stock > 0) {
+                        $product->update(['is_available' => true]);
+                    }
                 }
             }
-        }
 
-        $order->update([
-            'status' => 'cancelled',
-            'cancellation_reason' => $request->cancellation_reason
-        ]);
+            $order->update([
+                'status' => 'cancelled',
+                'cancellation_reason' => $request->cancellation_reason
+            ]);
+        });
 
         return redirect()->back()->with('success', 'Pesanan berhasil dibatalkan dan stok dikembalikan');
     }

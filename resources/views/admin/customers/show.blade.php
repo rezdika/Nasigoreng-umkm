@@ -32,7 +32,7 @@
                 </div>
                 <div class="flex justify-between">
                     <span class="text-gray-600">Bergabung:</span>
-                    <span class="font-medium">{{ $customer->created_at->format('d/m/Y') }}</span>
+                    <span class="font-medium">{{ $customer->created_at->setTimezone('Asia/Jakarta')->format('d/m/Y') }}</span>
                 </div>
                 <div class="flex justify-between">
                     <span class="text-gray-600">Alamat:</span>
@@ -106,7 +106,7 @@
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 text-gray-500 text-sm">
-                                    {{ $order->created_at->format('d/m/Y') }}
+                                    {{ $order->created_at->setTimezone('Asia/Jakarta')->format('d/m/Y') }}
                                 </td>
                             </tr>
                             @empty

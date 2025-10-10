@@ -45,11 +45,11 @@
                         <div>
                             <h3 class="text-xl font-bold text-gray-900 mb-2">Alamat Warung</h3>
                             <p class="text-gray-600 leading-relaxed">
-                                Pasar Tradisional Blok A No. 15<br>
-                                Jl. Pasar Raya, Jakarta Pusat<br>
-                                DKI Jakarta 10110
+                                3P5J+24M, Cinunuk<br>
+                                Kec. Cileunyi, Kabupaten Bandung<br>
+                                Jawa Barat 40624
                             </p>
-                            <a href="https://maps.google.com" target="_blank" 
+                            <a href="https://maps.google.com/maps?q=3P5J%2B24M%2C+Cinunuk%2C+Kec.+Cileunyi%2C+Kabupaten+Bandung%2C+Jawa+Barat+40624" target="_blank" 
                                class="inline-flex items-center text-primary hover:text-amber-700 font-semibold mt-2">
                                 <i class="fas fa-external-link-alt mr-2"></i>Lihat di Maps
                             </a>
@@ -64,11 +64,11 @@
                             <h3 class="text-xl font-bold text-gray-900 mb-2">Telepon</h3>
                             <div class="space-y-1">
                                 <p class="text-gray-600">
-                                    <a href="tel:+6281234567890" class="hover:text-primary transition">0812-3456-7890</a>
+                                    <a href="tel:+{{ \App\Models\Setting::get('contact_whatsapp', '6281234567890') }}" class="hover:text-primary transition">{{ \App\Models\Setting::get('contact_phone_primary', '0812-3456-7890') }}</a>
                                     <span class="text-sm text-gray-500 ml-2">(WhatsApp)</span>
                                 </p>
                                 <p class="text-gray-600">
-                                    <a href="tel:+622112345678" class="hover:text-primary transition">021-1234-5678</a>
+                                    <a href="tel:{{ \App\Models\Setting::get('contact_phone_secondary', '021-1234-5678') }}" class="hover:text-primary transition">{{ \App\Models\Setting::get('contact_phone_secondary', '021-1234-5678') }}</a>
                                     <span class="text-sm text-gray-500 ml-2">(Telepon)</span>
                                 </p>
                             </div>
@@ -82,8 +82,8 @@
                         <div>
                             <h3 class="text-xl font-bold text-gray-900 mb-2">Email</h3>
                             <p class="text-gray-600">
-                                <a href="mailto:info@nasigorengalif.com" class="hover:text-primary transition">
-                                    info@nasigorengalif.com
+                                <a href="mailto:{{ \App\Models\Setting::get('contact_email', 'info@nasigorengalif.com') }}" class="hover:text-primary transition">
+                                    {{ \App\Models\Setting::get('contact_email', 'info@nasigorengalif.com') }}
                                 </a>
                             </p>
                             <p class="text-sm text-gray-500 mt-1">Respon dalam 24 jam</p>
@@ -98,7 +98,7 @@
                             <h3 class="text-xl font-bold text-gray-900 mb-2">Jam Operasional</h3>
                             <div class="space-y-2">
                                 <p class="text-gray-600">
-                                    <span class="font-semibold">Senin - Minggu:</span> 06:00 - 22:00 WIB
+                                    <span class="font-semibold">Senin - Minggu:</span> {{ \App\Models\Setting::get('contact_hours', '06:00 - 22:00 WIB') }}
                                 </p>
                                 <div class="inline-flex items-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
                                     <i class="fas fa-circle text-green-500 mr-2 text-xs"></i>
@@ -113,14 +113,14 @@
                 <div class="mt-12">
                     <h3 class="text-xl font-bold text-gray-900 mb-6">Hubungi Langsung</h3>
                     <div class="grid grid-cols-2 gap-4">
-                        <a href="https://wa.me/6281234567890?text=Halo, saya ingin bertanya tentang menu" 
+                        <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '6281234567890') }}?text=Halo, saya ingin bertanya tentang menu" 
                            target="_blank" 
                            class="bg-green-600 text-white p-4 rounded-xl hover:bg-green-700 transition text-center">
                             <i class="fab fa-whatsapp text-2xl mb-2"></i>
                             <div class="font-semibold">WhatsApp</div>
                             <div class="text-sm text-green-100">Chat Langsung</div>
                         </a>
-                        <a href="tel:+6281234567890" 
+                        <a href="tel:+{{ \App\Models\Setting::get('contact_whatsapp', '6281234567890') }}" 
                            class="bg-blue-600 text-white p-4 rounded-xl hover:bg-blue-700 transition text-center">
                             <i class="fas fa-phone text-2xl mb-2"></i>
                             <div class="font-semibold">Telepon</div>
@@ -133,16 +133,16 @@
                 <div class="mt-12">
                     <h3 class="text-xl font-bold text-gray-900 mb-6">Ikuti Media Sosial Kami</h3>
                     <div class="flex space-x-4">
-                        <a href="#" class="bg-blue-600 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-blue-700 transition">
+                        <a href="{{ \App\Models\Setting::get('social_facebook', '#') }}" class="bg-blue-600 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-blue-700 transition">
                             <i class="fab fa-facebook-f text-lg"></i>
                         </a>
-                        <a href="#" class="bg-pink-600 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-pink-700 transition">
+                        <a href="{{ \App\Models\Setting::get('social_instagram', '#') }}" class="bg-pink-600 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-pink-700 transition">
                             <i class="fab fa-instagram text-lg"></i>
                         </a>
-                        <a href="#" class="bg-red-600 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-red-700 transition">
+                        <a href="{{ \App\Models\Setting::get('social_youtube', '#') }}" class="bg-red-600 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-red-700 transition">
                             <i class="fab fa-youtube text-lg"></i>
                         </a>
-                        <a href="#" class="bg-sky-500 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-sky-600 transition">
+                        <a href="{{ \App\Models\Setting::get('social_twitter', '#') }}" class="bg-sky-500 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-sky-600 transition">
                             <i class="fab fa-twitter text-lg"></i>
                         </a>
                     </div>
@@ -270,7 +270,7 @@
         </div>
         
         <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.8195613!3d-6.1944491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5390917b759%3A0x6b45e67356080477!2sMonas%2C%20Gambir%2C%20Kecamatan%20Gambir%2C%20Kota%20Jakarta%20Pusat%2C%20Daerah%20Khusus%20Ibukota%20Jakarta!5e0!3m2!1sen!2sid!4v1635724073795!5m2!1sen!2sid" 
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8977890739!2d107.75796659999999!3d-6.94123322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e9adf177bf8d%3A0x400454ed8b2d810!2sCinunuk%2C%20Cileunyi%2C%20Bandung%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1640000000000!5m2!1sen!2sid" 
                     width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
             </iframe>
             
@@ -281,7 +281,7 @@
                             <i class="fas fa-map-marker-alt text-white"></i>
                         </div>
                         <h3 class="font-bold text-gray-900 mb-1">Alamat</h3>
-                        <p class="text-sm text-gray-600">Pasar Tradisional Blok A No. 15</p>
+                        <p class="text-sm text-gray-600">3P5J+24M, Cinunuk, Kec. Cileunyi, Kabupaten Bandung, Jawa Barat 40624</p>
                     </div>
                     <div class="text-center">
                         <div class="bg-green-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -302,7 +302,7 @@
         </div>
         
         <div class="text-center mt-8">
-            <a href="https://maps.google.com" target="_blank" 
+            <a href="https://maps.google.com/maps?q=3P5J%2B24M%2C+Cinunuk%2C+Kec.+Cileunyi%2C+Kabupaten+Bandung%2C+Jawa+Barat+40624" target="_blank" 
                class="inline-flex items-center bg-primary text-white px-6 py-3 rounded-xl hover:bg-secondary transition font-semibold">
                 <i class="fas fa-directions mr-2"></i>
                 Dapatkan Petunjuk Arah

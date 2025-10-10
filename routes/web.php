@@ -87,16 +87,27 @@ Route::prefix('order')->name('order.')->middleware('auth.redirect')->group(funct
     Route::get('/{order}/success', [OrderController::class, 'success'])->name('success');
 });
 
+// Payment routes for OrderController
+Route::middleware('auth.redirect')->group(function () {
+    Route::post('/payment/{order}/upload-proof', [OrderController::class, 'uploadProof'])->name('payment.upload-proof');
+    Route::delete('/payment/{order}/delete-proof', [OrderController::class, 'deleteProof'])->name('payment.delete-proof');
+    Route::get('/payment/{order}/status', [OrderController::class, 'checkStatus'])->name('payment.status');
+});
+
 /*
 |--------------------------------------------------------------------------
-| Payment Routes
+| Additional Payment Routes (if PaymentController exists)
 |--------------------------------------------------------------------------
 |
-| Routes for handling payment proof uploads and payment information
+| Additional payment routes for extended functionality
 |
 */
-Route::post('/payment/{order}/upload-proof', [\App\Http\Controllers\PaymentController::class, 'uploadProof'])->name('payment.upload-proof');
-Route::get('/api/payment-info', [\App\Http\Controllers\PaymentController::class, 'getPaymentInfo'])->name('api.payment-info');
+// Route::get('/api/payment-info', [\App\Http\Controllers\PaymentController::class, 'getPaymentInfo'])->name('api.payment-info');
+
+// Development routes
+// if (app()->environment('local')) {
+//     Route::post('/payment/{order}/simulate', [\App\Http\Controllers\PaymentController::class, 'simulatePayment'])->name('payment.simulate');
+// }
 
 /*
 |--------------------------------------------------------------------------
@@ -155,6 +166,13 @@ Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function
         Route::get('/', [\App\Http\Controllers\Admin\ReportController::class, 'index'])->name('index');
     });
     
+    // Messages
+    Route::prefix('messages')->name('messages.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\MessageController::class, 'index'])->name('index');
+        Route::get('/{message}', [\App\Http\Controllers\Admin\MessageController::class, 'show'])->name('show');
+        Route::delete('/{message}', [\App\Http\Controllers\Admin\MessageController::class, 'destroy'])->name('destroy');
+    });
+    
     // Settings
     Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('/', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('index');
@@ -173,3 +191,27 @@ Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function
 Route::get('/welcome', function () {
     return view('welcome');
 })->name('welcome');
+
+// Debug route - remove in production
+Route::get('/debug-orders', function() {
+    $user = auth()->user();
+    if (!$user) return 'Not logged in';
+    
+    $orders = $user->orders()->with('orderItems')->orderBy('created_at', 'desc')->get();
+    
+    return [
+        'user_id' => $user->id,
+        'user_name' => $user->name,
+        'orders_count' => $orders->count(),
+        'latest_orders' => $orders->take(3)->map(function($order) {
+            return [
+                'id' => $order->id,
+                'order_number' => $order->order_number,
+                'total_amount' => $order->total_amount,
+                'status' => $order->status,
+                'created_at' => $order->created_at->format('Y-m-d H:i:s'),
+                'items_count' => $order->orderItems->count()
+            ];
+        })
+    ];
+})->middleware('auth');

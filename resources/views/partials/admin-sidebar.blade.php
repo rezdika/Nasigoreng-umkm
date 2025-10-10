@@ -41,6 +41,17 @@
             <i class="fas fa-users mr-3"></i>
             Pelanggan
         </a>
+        <a href="{{ route('admin.messages.index') }}" 
+           class="flex items-center px-6 py-3 hover:bg-amber-700 text-amber-100 {{ request()->routeIs('admin.messages.*') ? 'bg-amber-700 text-white' : '' }}">
+            <i class="fas fa-envelope mr-3"></i>
+            Pesan Kontak
+            @php
+                $newMessages = \App\Models\Contact::whereDate('created_at', today())->count();
+            @endphp
+            @if($newMessages > 0)
+                <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full ml-auto">{{ $newMessages }}</span>
+            @endif
+        </a>
         <a href="{{ route('admin.reports.index') }}" 
            class="flex items-center px-6 py-3 hover:bg-amber-700 text-amber-100 {{ request()->routeIs('admin.reports.*') ? 'bg-amber-700 text-white' : '' }}">
             <i class="fas fa-chart-bar mr-3"></i>

@@ -29,238 +29,192 @@
 
 @include('partials.breadcrumb', ['breadcrumbs' => [['title' => 'Tentang Kami', 'url' => route('about')]]])
 
-<!-- Story Section -->
-<section class="py-20">
+<!-- Our Story Section -->
+<section class="py-20 bg-gradient-to-br from-amber-900 via-amber-800 to-amber-900 text-white">
     <div class="container mx-auto px-4">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="grid lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
+            <!-- Left Content -->
+            <div>
+                <h2 class="text-4xl lg:text-5xl font-bold mb-8">Our Story</h2>
+                
+                <div class="space-y-6 text-lg leading-relaxed">
+                    <p>
+                        Nasi Goreng Alif adalah warung keluarga yang dikelola dengan cinta dan dedikasi sejak tahun 1995. Tim kami memiliki pengalaman gabungan selama 30 tahun dalam industri kuliner dan makanan tradisional Indonesia.
+                    </p>
+                    
+                    <p>
+                        Kami memasak dari hati dan mengeksekusi setiap hidangan dengan standar tertinggi. Baik kami melayani tamu-tamu istimewa di acara eksklusif atau mengantarkan nasi kotak ke kantor Anda, Anda akan merasakan perbedaan dari warung yang benar-benar peduli.
+                    </p>
+                    
+                    <p>
+                        Layanan pelanggan yang luar biasa adalah tempat kami benar-benar membedakan diri. Tujuan kami adalah melampaui ekspektasi setiap klien, dan kami berharap dapat menciptakan sesuatu yang benar-benar ajaib untuk Anda.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Right Video -->
+            <div>
+                <div class="relative">
+                    <video controls class="w-full rounded-2xl shadow-2xl">
+                        <source src="{{ asset('assets/media/nasigoreng.mp4') }}" type="video/mp4">
+                        Browser Anda tidak mendukung video HTML5.
+                    </video>
+                    <div class="absolute -bottom-4 -right-4 bg-amber-500 text-white px-4 py-2 rounded-lg text-sm font-semibold">
+                        Menu Spesial Kami
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Story Section -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+            <img src="{{ asset('assets/images/gallery-story.png') }}" alt="Gallery Story" class="w-full h-auto">
+        </div>
+    </div>
+</section>
+
+<!-- Pembuat Section -->
+<section class="py-20 bg-gradient-to-br from-amber-900 via-amber-800 to-amber-900">
+    <div class="container mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
+            <!-- Photo -->
+            <div>
+                <img src="{{ asset('assets/images/pembuat.jpg') }}" alt="Pak Alif - Pembuat Nasi Goreng" class="w-full h-auto rounded-2xl shadow-lg">
+            </div>
+            
             <!-- Content -->
             <div>
-                <h2 class="text-3xl lg:text-4xl font-heading text-gray-900 mb-8">Sejarah Perjalanan Kami</h2>
+                <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Pak Alif</h2>
+                <h3 class="text-xl text-amber-200 font-semibold mb-6">Founder & Master Chef</h3>
                 
-                <div class="space-y-6 text-gray-600 leading-relaxed">
-                    <div class="flex items-start space-x-4">
-                        <div class="bg-accent p-2 rounded-lg flex-shrink-0 mt-1">
-                            <i class="fas fa-calendar text-primary"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-gray-900 mb-2">1995 - Awal Mula</h3>
-                            <p>Pak Alif memulai usaha dari sebuah warung kecil di pasar tradisional dengan modal seadanya namun tekad yang besar untuk menyajikan nasi goreng terenak.</p>
-                        </div>
-                    </div>
+                <div class="space-y-4 text-gray-200 leading-relaxed">
+                    <p>
+                        Pak Alif adalah sosok di balik kelezatan Nasi Goreng Alif yang telah mengabdikan hidupnya selama lebih dari 30 tahun dalam dunia kuliner nasi goreng. Dimulai dari sebuah warung kecil di pasar tradisional pada tahun 1995, beliau membangun usaha ini dari nol dengan modal seadanya namun tekad yang luar biasa besar.
+                    </p>
                     
-                    <div class="flex items-start space-x-4">
-                        <div class="bg-orange-100 p-2 rounded-lg flex-shrink-0 mt-1">
-                            <i class="fas fa-heart text-orange-600"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-gray-900 mb-2">Resep Turun Temurun</h3>
-                            <p>Dengan resep rahasia keluarga dan dedikasi tinggi terhadap kualitas, Nasi Goreng Alif perlahan menjadi favorit para pedagang dan pembeli di pasar.</p>
-                        </div>
-                    </div>
+                    <p>
+                        Dengan resep rahasia keluarga yang diwariskan turun temurun dan dedikasi tinggi terhadap kualitas, Pak Alif berhasil menciptakan cita rasa nasi goreng yang unik dan tak terlupakan. Setiap hidangan yang beliau buat selalu menggunakan bahan-bahan segar pilihan dan bumbu-bumbu berkualitas tinggi.
+                    </p>
                     
-                    <div class="flex items-start space-x-4">
-                        <div class="bg-blue-100 p-2 rounded-lg flex-shrink-0 mt-1">
-                            <i class="fas fa-laptop text-blue-600"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-gray-900 mb-2">2025 - Transformasi Digital</h3>
-                            <p>Di era digital ini, kami berkomitmen membawa cita rasa nasi goreng legendaris dari pasar tradisional ke dunia online, memudahkan pelanggan memesan kapan saja.</p>
-                        </div>
-                    </div>
+                    <p>
+                        Filosofi memasak Pak Alif sangat sederhana namun mendalam: "Memasak dengan hati akan menghasilkan rasa yang menyentuh hati". Inilah yang membuat setiap pelanggan selalu kembali lagi untuk merasakan kehangatan dan kelezatan nasi goreng buatan beliau.
+                    </p>
                     
-                    <div class="flex items-start space-x-4">
-                        <div class="bg-green-100 p-2 rounded-lg flex-shrink-0 mt-1">
-                            <i class="fas fa-trophy text-green-600"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-gray-900 mb-2">Pencapaian Hari Ini</h3>
-                            <p>Setelah hampir 30 tahun beroperasi, kami bangga telah melayani ribuan pelanggan dan siap menjangkau lebih banyak orang melalui platform digital.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Image -->
-            <div class="relative">
-                <div class="bg-amber-50 rounded-2xl p-8">
-                    <div class="bg-white rounded-xl shadow-lg p-8 text-center">
-                        <i class="fas fa-store text-primary text-6xl mb-6"></i>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Sejak 1995</h3>
-                        <p class="text-gray-600 mb-6">Melayani dengan cinta dan dedikasi</p>
-                        <div class="grid grid-cols-2 gap-4 text-center">
-                            <div>
-                                <div class="text-2xl font-bold text-primary">30+</div>
-                                <div class="text-sm text-gray-600">Tahun</div>
-                            </div>
-                            <div>
-                                <div class="text-2xl font-bold text-primary">5000+</div>
-                                <div class="text-sm text-gray-600">Pelanggan</div>
-                            </div>
-                        </div>
-                    </div>
+                    <p>
+                        Kini, di era digital, Pak Alif dengan bangga membawa warung tradisionalnya ke platform online, memungkinkan lebih banyak orang untuk menikmati kelezatan nasi goreng legendaris yang telah dipercaya ribuan pelanggan selama hampir tiga dekade.
+                    </p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Vision Mission Section -->
+<!-- Testimonial Section -->
 <section class="py-20 bg-gray-50">
     <div class="container mx-auto px-4">
         <div class="text-center mb-16">
-            <h2 class="text-3xl lg:text-4xl font-heading text-gray-900 mb-4">Visi & Misi Kami</h2>
-            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                Komitmen kami untuk terus berkembang dan memberikan yang terbaik
-            </p>
+            <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Testimonials</h2>
         </div>
         
-        <div class="grid lg:grid-cols-2 gap-12">
-            <!-- Vision -->
-            <div class="bg-white rounded-2xl p-8 shadow-sm">
-                <div class="bg-accent w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
-                    <i class="fas fa-eye text-primary text-2xl"></i>
+        <div class="relative max-w-4xl mx-auto">
+            <!-- Slider Container -->
+            <div class="testimonial-slider overflow-hidden">
+                <div class="testimonial-track flex transition-transform duration-500 ease-in-out" id="testimonialTrack">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-slide w-full flex-shrink-0 px-8">
+                        <div class="text-center">
+                            <div class="border-l-4 border-blue-600 pl-8 mb-8">
+                                <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-6 italic">
+                                    "Nasi goreng terenak yang pernah saya coba! Bumbu meresap sempurna dan porsinya juga pas. Sudah langganan hampir 2 tahun dan tidak pernah kecewa. Terima kasih Pak Alif!"
+                                </p>
+                            </div>
+                            <p class="text-lg font-semibold text-gray-900">– Budi Santoso (Pelanggan Setia)</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-slide w-full flex-shrink-0 px-8">
+                        <div class="text-center">
+                            <div class="border-l-4 border-blue-600 pl-8 mb-8">
+                                <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-6 italic">
+                                    "Pelayanannya cepat dan ramah. Nasi gorengnya benar-benar autentik dengan cita rasa yang khas. Recommended banget untuk yang suka makanan tradisional!"
+                                </p>
+                            </div>
+                            <p class="text-lg font-semibold text-gray-900">– Sari Dewi (Ibu Rumah Tangga)</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-slide w-full flex-shrink-0 px-8">
+                        <div class="text-center">
+                            <div class="border-l-4 border-blue-600 pl-8 mb-8">
+                                <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-6 italic">
+                                    "Dari dulu sampai sekarang rasanya tetap konsisten enak. Platform online-nya juga memudahkan untuk pesan. Sangat puas dengan layanannya!"
+                                </p>
+                            </div>
+                            <p class="text-lg font-semibold text-gray-900">– Ahmad Rizki (Karyawan Swasta)</p>
+                        </div>
+                    </div>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-900 mb-4">Visi</h3>
-                <p class="text-gray-600 leading-relaxed text-lg">
-                    Menjadi UMKM nasi goreng terdepan yang berhasil bertransformasi dari pasar tradisional 
-                    ke platform digital, memberikan kemudahan akses bagi pelanggan di era modern sambil 
-                    mempertahankan kualitas dan cita rasa autentik.
-                </p>
             </div>
             
-            <!-- Mission -->
-            <div class="bg-white rounded-2xl p-8 shadow-sm">
-                <div class="bg-orange-100 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
-                    <i class="fas fa-bullseye text-orange-600 text-2xl"></i>
-                </div>
-                <h3 class="text-2xl font-bold text-gray-900 mb-4">Misi</h3>
-                <div class="text-gray-600 leading-relaxed space-y-3">
-                    <p>• Memanfaatkan teknologi digital untuk memperluas jangkauan pasar</p>
-                    <p>• Mempertahankan kualitas cita rasa autentik warisan keluarga</p>
-                    <p>• Memberikan pengalaman pemesanan yang mudah dan nyaman</p>
-                    <p>• Mendukung digitalisasi UMKM Indonesia</p>
-                </div>
+            <!-- Navigation Arrows -->
+            <button class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-3 shadow-lg hover:bg-gray-50 transition" onclick="previousTestimonial()">
+                <i class="fas fa-chevron-left text-gray-600"></i>
+            </button>
+            <button class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-3 shadow-lg hover:bg-gray-50 transition" onclick="nextTestimonial()">
+                <i class="fas fa-chevron-right text-gray-600"></i>
+            </button>
+            
+            <!-- Dots Indicator -->
+            <div class="flex justify-center mt-8 space-x-2">
+                <button class="dot w-3 h-3 rounded-full bg-gray-800 transition" onclick="currentTestimonial(1)"></button>
+                <button class="dot w-3 h-3 rounded-full bg-gray-400 transition" onclick="currentTestimonial(2)"></button>
+                <button class="dot w-3 h-3 rounded-full bg-gray-400 transition" onclick="currentTestimonial(3)"></button>
             </div>
         </div>
     </div>
-</section>
-
-<!-- Values Section -->
-<section class="py-20">
-    <div class="container mx-auto px-4">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl lg:text-4xl font-heading text-gray-900 mb-4">Nilai-Nilai Kami</h2>
-            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                Prinsip yang menjadi fondasi dalam setiap langkah perjalanan kami
-            </p>
-        </div>
+    
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 3;
         
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="text-center group">
-                <div class="bg-accent w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-200 transition">
-                    <i class="fas fa-heart text-primary text-3xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-4">Kualitas Terbaik</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    Kami selalu menggunakan bahan-bahan segar dan berkualitas tinggi untuk setiap hidangan yang kami sajikan, 
-                    memastikan setiap suapan memberikan kepuasan maksimal.
-                </p>
-            </div>
+        function showTestimonial(n) {
+            const track = document.getElementById('testimonialTrack');
+            const dots = document.querySelectorAll('.dot');
             
-            <div class="text-center group">
-                <div class="bg-orange-100 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-orange-200 transition">
-                    <i class="fas fa-handshake text-orange-600 text-3xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-4">Pelayanan Ramah</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    Setiap pelanggan adalah keluarga bagi kami. Kami berkomitmen memberikan pelayanan terbaik 
-                    dengan keramahan dan kehangatan yang tulus dari hati.
-                </p>
-            </div>
+            if (n >= totalSlides) currentSlide = 0;
+            if (n < 0) currentSlide = totalSlides - 1;
             
-            <div class="text-center group">
-                <div class="bg-blue-100 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-200 transition">
-                    <i class="fas fa-laptop text-blue-600 text-3xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-4">Inovasi Digital</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    Kami terus berinovasi dengan memanfaatkan teknologi digital untuk memberikan pengalaman terbaik, 
-                    memudahkan akses dan meningkatkan kepuasan pelanggan.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Team Section -->
-<section class="py-20 bg-gray-50">
-    <div class="container mx-auto px-4">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl lg:text-4xl font-heading text-gray-900 mb-4">Tim Kami</h2>
-            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                Orang-orang hebat di balik kelezatan setiap hidangan
-            </p>
-        </div>
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('bg-gray-800', index === currentSlide);
+                dot.classList.toggle('bg-gray-400', index !== currentSlide);
+            });
+        }
         
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition">
-                <div class="bg-accent w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i class="fas fa-user-tie text-primary text-3xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-2">Pak Alif</h3>
-                <p class="text-primary font-semibold mb-4">Founder & Head Chef</p>
-                <p class="text-gray-600 leading-relaxed">
-                    Pendiri dan juru masak utama dengan pengalaman lebih dari 30 tahun di dunia kuliner nasi goreng. 
-                    Penjaga resep rahasia keluarga.
-                </p>
-            </div>
-            
-            <div class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition">
-                <div class="bg-orange-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i class="fas fa-user-friends text-orange-600 text-3xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-2">Bu Sari</h3>
-                <p class="text-orange-600 font-semibold mb-4">Operations Manager</p>
-                <p class="text-gray-600 leading-relaxed">
-                    Mengelola operasional harian dan memastikan setiap pesanan disiapkan dengan standar kualitas terbaik. 
-                    Ahli dalam customer service.
-                </p>
-            </div>
-            
-            <div class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition md:col-span-2 lg:col-span-1">
-                <div class="bg-blue-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i class="fas fa-users text-blue-600 text-3xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-2">Tim Dapur</h3>
-                <p class="text-blue-600 font-semibold mb-4">Kitchen Staff</p>
-                <p class="text-gray-600 leading-relaxed">
-                    Tim dapur yang berpengalaman dan terlatih, siap menyiapkan setiap pesanan dengan penuh dedikasi 
-                    dan menjaga konsistensi rasa.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- CTA Section -->
-<section class="py-20">
-    <div class="container mx-auto px-4">
-        <div class="bg-primary rounded-2xl p-12 text-center text-white">
-            <h2 class="text-3xl lg:text-4xl font-heading mb-4">
-                Siap Merasakan Kelezatan Kami?
-            </h2>
-            <p class="text-xl text-amber-100 mb-8 max-w-2xl mx-auto">
-                Bergabunglah dengan ribuan pelanggan yang telah merasakan kelezatan nasi goreng legendaris kami
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ route('menu') }}" class="bg-white text-primary px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition inline-flex items-center justify-center">
-                    <i class="fas fa-utensils mr-2"></i>Lihat Menu
-                </a>
-                <a href="{{ route('contact') }}" class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-primary transition inline-flex items-center justify-center">
-                    <i class="fas fa-phone mr-2"></i>Hubungi Kami
-                </a>
-            </div>
-        </div>
-    </div>
+        function nextTestimonial() {
+            currentSlide++;
+            showTestimonial(currentSlide);
+        }
+        
+        function previousTestimonial() {
+            currentSlide--;
+            showTestimonial(currentSlide);
+        }
+        
+        function currentTestimonial(n) {
+            currentSlide = n - 1;
+            showTestimonial(currentSlide);
+        }
+        
+        // Auto slide
+        setInterval(nextTestimonial, 5000);
+    </script>
 </section>
 @endsection

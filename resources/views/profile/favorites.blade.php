@@ -3,13 +3,27 @@
 @section('title', 'Menu Favorit - Nasi Goreng Alif')
 
 @section('content')
-<div class="container mx-auto px-4 py-8">
-    <div class="max-w-6xl mx-auto">
-        <!-- Header -->
-        <div class="mb-8">
-            <h1 class="text-3xl font-heading text-gray-900 mb-2">Menu Favorit Saya</h1>
-            <p class="text-gray-600">Koleksi menu favorit yang telah Anda pilih</p>
+<!-- Hero Header -->
+<section class="hero-section min-h-96 flex items-center relative overflow-hidden" style="background-image: url('{{ asset('assets/images/banner-menu.png') }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    <!-- Background overlay for better text readability -->
+    <div class="absolute inset-0 bg-black bg-opacity-40 backdrop-blur-sm z-0"></div>
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="text-center">
+            <h1 class="text-4xl lg:text-5xl font-brand text-white mb-4">Menu Favorit Saya</h1>
+            <p class="text-xl text-gray-200 max-w-2xl mx-auto">
+                Koleksi menu favorit yang telah Anda pilih dengan penuh cinta
+            </p>
         </div>
+    </div>
+</section>
+
+@include('partials.breadcrumb', ['breadcrumbs' => [
+    ['title' => 'Profile', 'url' => route('profile.show')],
+    ['title' => 'Menu Favorit', 'url' => route('profile.favorites')]
+]])
+
+<div class="container mx-auto px-4 py-12">
+    <div class="max-w-6xl mx-auto">
 
         @if($favorites->count() > 0)
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

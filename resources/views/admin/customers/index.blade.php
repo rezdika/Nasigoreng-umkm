@@ -190,7 +190,7 @@
                             <div class="font-medium text-gray-900 text-sm">Rp {{ number_format($totalSpent/1000, 0) }}k</div>
                         </td>
                         <td class="px-4 py-4 text-gray-500 text-xs hidden lg:table-cell">
-                            {{ $customer->created_at->format('d/m/Y') }}
+                            {{ $customer->created_at->setTimezone('Asia/Jakarta')->format('d/m/Y') }}
                         </td>
                         <td class="px-4 py-4">
                             <a href="{{ route('admin.customers.show', $customer) }}" class="bg-blue-600 text-white px-2 py-1 rounded text-xs hover:bg-blue-700">

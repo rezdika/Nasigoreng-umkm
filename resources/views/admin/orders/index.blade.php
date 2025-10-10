@@ -68,7 +68,7 @@
                 </div>
                 <div class="ml-4">
                     <p class="text-amber-700 text-sm">Total Revenue</p>
-                    <p class="text-2xl font-bold text-amber-900">Rp {{ number_format($orders->sum('total_amount')/1000, 0) }}k</p>
+                    <p class="text-2xl font-bold text-amber-900">Rp {{ number_format($orders->where('payment_status', 'paid')->whereNotIn('status', ['cancelled'])->sum('total_amount')/1000, 0) }}k</p>
                 </div>
             </div>
         </div>
@@ -212,7 +212,7 @@
                             </span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {{ $order->created_at->format('d/m/Y H:i') }}
+                            {{ $order->created_at->setTimezone('Asia/Jakarta')->format('d/m/Y H:i') }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                             <a href="{{ route('admin.orders.show', $order) }}" 

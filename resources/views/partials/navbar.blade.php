@@ -3,9 +3,7 @@
     <div class="container mx-auto px-4">
         <div class="flex justify-between items-center py-4">
             <div class="flex items-center space-x-3">
-                <div class="bg-primary p-2 rounded-lg">
-                    <i class="fas fa-utensils text-white text-xl"></i>
-                </div>
+                    <img src="{{ asset('assets/images/logo.svg') }}" alt="Logo" class="w-20 h-20 text-white">
                 <div>
                     <h1 class="text-xl font-brand text-gray-800">Nasi Goreng Alif</h1>
                   
@@ -19,9 +17,9 @@
                 
                 <!-- Cart Icon -->
                 <div class="relative">
-                    <a href="{{ route('order.create') }}" class="p-2 hover:bg-gray-50 rounded-lg transition relative">
-                        <i class="fas fa-shopping-cart text-xl text-gray-700"></i>
-                        <span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full h-5 w-5 font-bold hidden">0</span>
+                    <a href="{{ route('order.create') }}" class="p-3 hover:bg-gray-50 rounded-xl transition relative group">
+                        <i class="fas fa-shopping-cart text-xl text-gray-700 group-hover:text-primary transition"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-gradient-to-r from-red-500 to-red-600 text-white text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold shadow-lg border-2 border-white hidden animate-pulse">0</span>
                     </a>
                 </div>
                 
@@ -84,10 +82,10 @@
                 <a href="{{ route('contact') }}" class="block py-3 px-4 rounded-lg font-medium hover:bg-gray-100 transition {{ request()->routeIs('contact') ? 'text-primary bg-amber-50' : 'text-gray-700' }}">Kontak</a>
                 
                 <!-- Cart in Mobile -->
-                <a href="{{ route('order.create') }}" class="flex items-center py-3 px-4 rounded-lg font-medium hover:bg-gray-100 transition text-gray-700">
-                    <i class="fas fa-shopping-cart mr-3"></i>
+                <a href="{{ route('order.create') }}" class="flex items-center py-3 px-4 rounded-lg font-medium hover:bg-gray-100 transition text-gray-700 relative">
+                    <i class="fas fa-shopping-cart mr-3 text-lg"></i>
                     Keranjang
-                    <span id="mobile-cart-count" class="ml-auto bg-primary text-white text-xs rounded-full h-5 w-5 font-bold hidden">0</span>
+                    <span id="mobile-cart-count" class="ml-auto bg-gradient-to-r from-red-500 to-red-600 text-white text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold shadow-md border border-white hidden">0</span>
                 </a>
             </div>
             

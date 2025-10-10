@@ -15,7 +15,7 @@
             </div>
             <div class="flex justify-between">
                 <span class="font-medium">Tanggal:</span>
-                <span>{{ $order->created_at->format('d/m/Y H:i') }}</span>
+                <span>{{ $order->created_at->setTimezone('Asia/Jakarta')->format('d/m/Y H:i') }}</span>
             </div>
             <div class="flex justify-between">
                 <span class="font-medium">Status:</span>
@@ -101,43 +101,38 @@
 
 <!-- Update Status -->
 @if($order->status !== 'cancelled')
-<div class="grid md:grid-cols-2 gap-8 mt-8">
-    <!-- Update Status -->
-    <div class="bg-white p-6 rounded-lg shadow">
-        <h3 class="text-lg font-semibold mb-4">Update Status Pesanan</h3>
-        <form action="{{ route('admin.orders.updateStatus', $order) }}" method="POST">
-            @csrf
-            @method('PATCH')
-            <div class="space-y-4">
-                <select name="status" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
-                    <option value="pending" {{ $order->status == 'pending' ? 'selected' : '' }}>Pending</option>
-                    <option value="confirmed" {{ $order->status == 'confirmed' ? 'selected' : '' }}>Dikonfirmasi</option>
-                    <option value="preparing" {{ $order->status == 'preparing' ? 'selected' : '' }}>Sedang Dimasak</option>
-                    <option value="ready" {{ $order->status == 'ready' ? 'selected' : '' }}>Siap Diantar</option>
-                    <option value="delivered" {{ $order->status == 'delivered' ? 'selected' : '' }}>Selesai</option>
+<div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-8">
+    <div class="flex items-center mb-6">
+        <div class="bg-amber-100 p-3 rounded-xl mr-4">
+            <i class="fas fa-edit text-amber-700 text-xl"></i>
+        </div>
+        <div>
+            <h3 class="text-2xl font-bold text-amber-900">Update Status Pesanan</h3>
+            <p class="text-amber-700">Ubah status pesanan sesuai dengan progress saat ini</p>
+        </div>
+    </div>
+    
+    <form action="{{ route('admin.orders.updateStatus', $order) }}" method="POST">
+        @csrf
+        @method('PATCH')
+        <div class="grid md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-sm font-semibold text-amber-800 mb-3">Pilih Status Baru</label>
+                <select name="status" class="w-full px-4 py-4 border-2 border-amber-300 rounded-xl focus:ring-4 focus:ring-amber-100 focus:border-amber-600 transition-all text-lg font-medium">
+                    <option value="pending" {{ $order->status == 'pending' ? 'selected' : '' }}>🕐 Pending - Menunggu Konfirmasi</option>
+                    <option value="confirmed" {{ $order->status == 'confirmed' ? 'selected' : '' }}>✅ Dikonfirmasi - Pesanan Diterima</option>
+                    <option value="preparing" {{ $order->status == 'preparing' ? 'selected' : '' }}>👨🍳 Sedang Dimasak - Dalam Proses</option>
+                    <option value="ready" {{ $order->status == 'ready' ? 'selected' : '' }}>🍽️ Siap Diantar - Menunggu Pengiriman</option>
+                    <option value="delivered" {{ $order->status == 'delivered' ? 'selected' : '' }}>🚚 Selesai - Pesanan Terkirim</option>
                 </select>
-                <button type="submit" class="w-full bg-primary text-white px-4 py-3 rounded-lg hover:bg-secondary transition font-semibold">
-                    <i class="fas fa-check mr-2"></i>Update Status
+            </div>
+            <div class="flex items-end">
+                <button type="submit" class="w-full bg-gradient-to-r from-amber-600 to-amber-700 text-white px-6 py-4 rounded-xl hover:from-amber-700 hover:to-amber-800 transition-all font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <i class="fas fa-check-circle mr-3"></i>Update Status Pesanan
                 </button>
             </div>
-        </form>
-    </div>
-
-    <!-- Cancel Order -->
-    <div class="bg-white p-6 rounded-lg shadow">
-        <h3 class="text-lg font-semibold mb-4 text-red-600">Batalkan Pesanan</h3>
-        <form action="{{ route('admin.orders.cancel', $order) }}" method="POST" onsubmit="return confirm('Yakin ingin membatalkan pesanan ini?')">
-            @csrf
-            @method('PATCH')
-            <div class="space-y-4">
-                <textarea name="cancellation_reason" rows="3" placeholder="Alasan pembatalan (wajib diisi)" required 
-                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"></textarea>
-                <button type="submit" class="w-full bg-red-600 text-white px-4 py-3 rounded-lg hover:bg-red-700 transition font-semibold">
-                    <i class="fas fa-times mr-2"></i>Batalkan Pesanan
-                </button>
-            </div>
-        </form>
-    </div>
+        </div>
+    </form>
 </div>
 @else
 <!-- Cancelled Order Info -->
@@ -156,8 +151,8 @@
 @endif
 
 <div class="mt-8">
-    <a href="{{ route('admin.orders.index') }}" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition">
-        Kembali ke Daftar Pesanan
+    <a href="{{ route('admin.orders.index') }}" class="bg-amber-600 text-white px-6 py-3 rounded-xl hover:bg-amber-700 transition-colors font-medium shadow-lg">
+        <i class="fas fa-arrow-left mr-2"></i>Kembali ke Daftar Pesanan
     </a>
 </div>
 @endsection

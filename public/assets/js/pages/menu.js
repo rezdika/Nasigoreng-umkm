@@ -228,17 +228,30 @@ function addToCartFromModal(productId, productName, basePrice) {
     if (existingItem) {
         existingItem.quantity += quantity;
     } else {
+        // Get image path from product data
+        let imagePath = '';
+        if (product.image) {
+            if (product.image.startsWith('assets/')) {
+                imagePath = '/' + product.image;
+            } else {
+                imagePath = '/storage/' + product.image;
+            }
+        }
+        
         orderItems.push({
             product_id: numericProductId,
             name: productName,
             price: totalPrice,
             quantity: quantity,
-            tambahan: tambahan
+            tambahan: tambahan,
+            image: imagePath
         });
     }
     
     updateOrderSummary();
+    // Save to both keys for compatibility
     localStorage.setItem('orderItems', JSON.stringify(orderItems));
+    localStorage.setItem('cart', JSON.stringify(orderItems));
     closeProductModal();
     
     showToast('✅ ' + productName + ' ditambahkan ke keranjang');
@@ -254,10 +267,27 @@ function updateOrderSummary() {
     const cartCountEl = document.getElementById('cart-count');
     if (cartCountEl) {
         if (totalItems > 0) {
-            cartCountEl.textContent = totalItems;
+            cartCountEl.textContent = totalItems > 99 ? '99+' : totalItems;
             cartCountEl.classList.remove('hidden');
+            cartCountEl.classList.add('animate-pulse');
+            // Remove pulse after 2 seconds
+            setTimeout(() => {
+                cartCountEl.classList.remove('animate-pulse');
+            }, 2000);
         } else {
             cartCountEl.classList.add('hidden');
+            cartCountEl.classList.remove('animate-pulse');
+        }
+    }
+    
+    // Update mobile cart counter
+    const mobileCartCountEl = document.getElementById('mobile-cart-count');
+    if (mobileCartCountEl) {
+        if (totalItems > 0) {
+            mobileCartCountEl.textContent = totalItems > 99 ? '99+' : totalItems;
+            mobileCartCountEl.classList.remove('hidden');
+        } else {
+            mobileCartCountEl.classList.add('hidden');
         }
     }
     
@@ -460,10 +490,14 @@ document.addEventListener('DOMContentLoaded', function() {
         loadUserFavorites();
     }
     
-    const savedItems = localStorage.getItem('orderItems');
+    // Load from either key
+    const savedItems = localStorage.getItem('orderItems') || localStorage.getItem('cart');
     if (savedItems) {
         orderItems = JSON.parse(savedItems);
         updateOrderSummary();
+        // Sync both keys
+        localStorage.setItem('orderItems', JSON.stringify(orderItems));
+        localStorage.setItem('cart', JSON.stringify(orderItems));
     }
     
     document.getElementById('search-menu').addEventListener('input', searchMenu);
@@ -516,10 +550,11 @@ function updateGlobalCartCounter() {
     const cartCountEl = document.getElementById('cart-count');
     if (cartCountEl) {
         if (totalItems > 0) {
-            cartCountEl.textContent = totalItems;
+            cartCountEl.textContent = totalItems > 99 ? '99+' : totalItems;
             cartCountEl.classList.remove('hidden');
         } else {
             cartCountEl.classList.add('hidden');
+            cartCountEl.classList.remove('animate-pulse');
         }
     }
     
@@ -527,7 +562,7 @@ function updateGlobalCartCounter() {
     const mobileCartCountEl = document.getElementById('mobile-cart-count');
     if (mobileCartCountEl) {
         if (totalItems > 0) {
-            mobileCartCountEl.textContent = totalItems;
+            mobileCartCountEl.textContent = totalItems > 99 ? '99+' : totalItems;
             mobileCartCountEl.classList.remove('hidden');
         } else {
             mobileCartCountEl.classList.add('hidden');

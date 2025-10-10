@@ -92,7 +92,7 @@
                                     <div class="flex justify-between items-start mb-3">
                                         <div>
                                             <h4 class="font-bold text-gray-900">{{ $order->order_number }}</h4>
-                                            <p class="text-sm text-gray-600">{{ $order->created_at->format('d M Y, H:i') }}</p>
+                                            <p class="text-sm text-gray-600">{{ $order->created_at->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }}</p>
                                         </div>
                                         @php
                                             $statusClasses = [
