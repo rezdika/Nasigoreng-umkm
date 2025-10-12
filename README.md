@@ -1,50 +1,4 @@
-# 🍛 Nasi Goreng Alif - UMKM Digital Platform
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Laravel-12-red?style=for-the-badge&logo=laravel" alt="Laravel 12">
-  <img src="https://img.shields.io/badge/PHP-8.3-blue?style=for-the-badge&logo=php" alt="PHP 8.3">
-  <img src="https://img.shields.io/badge/TailwindCSS-3.0-cyan?style=for-the-badge&logo=tailwindcss" alt="Tailwind CSS">
-  <img src="https://img.shields.io/badge/MySQL-8.0-orange?style=for-the-badge&logo=mysql" alt="MySQL">
-</p>
-
-## 🎯 Project Overview
-
-**Nasi Goreng Alif** adalah platform digital untuk UMKM yang mengusung tema **"Digitalisasi UMKM: Dari Pasar Lokal ke Pasar Online"**. Website ini membantu warung nasi goreng tradisional bertransformasi ke era digital dengan fitur-fitur modern dan user experience yang profesional.
-
-## ✨ Key Features
-
-### 🛒 **Customer Features**
-- **Professional Menu Display** dengan filter kategori dan search
-- **Real-time Cart System** dengan localStorage persistence
-- **WhatsApp Integration** untuk pemesanan langsung
-- **Responsive Design** untuk semua device
-- **Smooth Animations** dan professional UI/UX
-
-### 👨💼 **Admin Features**
-- **Dashboard Analytics** dengan statistik bisnis
-- **Product Management** (CRUD operations)
-- **Order Management** dengan status tracking
-- **Professional Admin Panel** dengan sidebar navigation
-
-## 🏗️ Architecture
-
-### **Clean Controller Structure**
-```
-├── HomeController      → Homepage functionality
-├── MenuController      → Menu display, filter, search
-├── AboutController     → Company information
-├── ContactController   → Contact form and info
-├── OrderController     → Customer orders
-└── Admin/
-    ├── DashboardController
-    ├── ProductController
-    └── OrderController
-```
-
-### **Organized Routes**
-- **Frontend Routes**: `/`, `/menu`, `/about`, `/contact`, `/order`
-- **Admin Routes**: `/admin/*` with proper grouping
-- **API Routes**: AJAX endpoints for filtering and search
 
 ## 🚀 Installation Guide
 
@@ -130,7 +84,4 @@ php artisan config:clear
 php artisan route:clear
 php artisan view:clear
 
-# Fix permissions (Linux/Mac)
-sudo chmod -R 775 storage bootstrap/cache
-```
 
