@@ -39,8 +39,8 @@
                 
                 <div class="space-y-8">
                     <div class="flex items-start space-x-4">
-                        <div class="bg-accent w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                        <div class="bg-amber-100 w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-amber-700 text-xl"></i>
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-gray-900 mb-2">Alamat Warung</h3>
@@ -49,7 +49,7 @@
                                 Kec. Cileunyi, Kabupaten Bandung<br>
                                 Jawa Barat 40624
                             </p>
-                            <a href="https://maps.google.com/maps?q=3P5J%2B24M%2C+Cinunuk%2C+Kec.+Cileunyi%2C+Kabupaten+Bandung%2C+Jawa+Barat+40624" target="_blank" 
+                            <a href="https://maps.app.goo.gl/jNqCQQS5cCTXEioA7" target="_blank" 
                                class="inline-flex items-center text-primary hover:text-amber-700 font-semibold mt-2">
                                 <i class="fas fa-external-link-alt mr-2"></i>Lihat di Maps
                             </a>
@@ -57,18 +57,18 @@
                     </div>
                     
                     <div class="flex items-start space-x-4">
-                        <div class="bg-orange-100 w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-phone text-orange-600 text-xl"></i>
+                        <div class="bg-amber-200 w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-phone text-amber-800 text-xl"></i>
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-gray-900 mb-2">Telepon</h3>
                             <div class="space-y-1">
                                 <p class="text-gray-600">
-                                    <a href="tel:+{{ \App\Models\Setting::get('contact_whatsapp', '6281234567890') }}" class="hover:text-primary transition">{{ \App\Models\Setting::get('contact_phone_primary', '0812-3456-7890') }}</a>
+                                    <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '6289520201383') }}" target="_blank" class="hover:text-primary transition">{{ \App\Models\Setting::get('contact_phone_primary', '089520201383') }}</a>
                                     <span class="text-sm text-gray-500 ml-2">(WhatsApp)</span>
                                 </p>
                                 <p class="text-gray-600">
-                                    <a href="tel:{{ \App\Models\Setting::get('contact_phone_secondary', '021-1234-5678') }}" class="hover:text-primary transition">{{ \App\Models\Setting::get('contact_phone_secondary', '021-1234-5678') }}</a>
+                                    <a href="tel:{{ \App\Models\Setting::get('contact_phone_secondary', '089520201383') }}" class="hover:text-primary transition">{{ \App\Models\Setting::get('contact_phone_secondary', '089520201383') }}</a>
                                     <span class="text-sm text-gray-500 ml-2">(Telepon)</span>
                                 </p>
                             </div>
@@ -76,8 +76,8 @@
                     </div>
                     
                     <div class="flex items-start space-x-4">
-                        <div class="bg-blue-100 w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-envelope text-blue-600 text-xl"></i>
+                        <div class="bg-amber-300 w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-envelope text-amber-900 text-xl"></i>
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-gray-900 mb-2">Email</h3>
@@ -91,8 +91,8 @@
                     </div>
                     
                     <div class="flex items-start space-x-4">
-                        <div class="bg-green-100 w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-clock text-green-600 text-xl"></i>
+                        <div class="bg-amber-100 w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-clock text-amber-700 text-xl"></i>
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-gray-900 mb-2">Jam Operasional</h3>
@@ -100,8 +100,8 @@
                                 <p class="text-gray-600">
                                     <span class="font-semibold">Senin - Minggu:</span> {{ \App\Models\Setting::get('contact_hours', '06:00 - 22:00 WIB') }}
                                 </p>
-                                <div class="inline-flex items-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
-                                    <i class="fas fa-circle text-green-500 mr-2 text-xs"></i>
+                                <div class="inline-flex items-center bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                    <i class="fas fa-circle text-amber-600 mr-2 text-xs"></i>
                                     Buka Setiap Hari
                                 </div>
                             </div>
@@ -113,18 +113,18 @@
                 <div class="mt-12">
                     <h3 class="text-xl font-bold text-gray-900 mb-6">Hubungi Langsung</h3>
                     <div class="grid grid-cols-2 gap-4">
-                        <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '6281234567890') }}?text=Halo, saya ingin bertanya tentang menu" 
+                        <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '6289520201383') }}?text=Halo, saya ingin bertanya tentang menu" 
                            target="_blank" 
                            class="bg-green-600 text-white p-4 rounded-xl hover:bg-green-700 transition text-center">
                             <i class="fab fa-whatsapp text-2xl mb-2"></i>
                             <div class="font-semibold">WhatsApp</div>
                             <div class="text-sm text-green-100">Chat Langsung</div>
                         </a>
-                        <a href="tel:+{{ \App\Models\Setting::get('contact_whatsapp', '6281234567890') }}" 
-                           class="bg-blue-600 text-white p-4 rounded-xl hover:bg-blue-700 transition text-center">
+                        <a href="tel:{{ \App\Models\Setting::get('contact_phone_primary', '089520201383') }}" 
+                           class="bg-amber-700 text-white p-4 rounded-xl hover:bg-amber-800 transition text-center">
                             <i class="fas fa-phone text-2xl mb-2"></i>
                             <div class="font-semibold">Telepon</div>
-                            <div class="text-sm text-blue-100">Panggil Sekarang</div>
+                            <div class="text-sm text-amber-100">Panggil Sekarang</div>
                         </a>
                     </div>
                 </div>
@@ -133,16 +133,16 @@
                 <div class="mt-12">
                     <h3 class="text-xl font-bold text-gray-900 mb-6">Ikuti Media Sosial Kami</h3>
                     <div class="flex space-x-4">
-                        <a href="{{ \App\Models\Setting::get('social_facebook', '#') }}" class="bg-blue-600 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-blue-700 transition">
+                        <a href="{{ \App\Models\Setting::get('social_facebook', '#') }}" class="bg-amber-600 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-amber-700 transition">
                             <i class="fab fa-facebook-f text-lg"></i>
                         </a>
-                        <a href="{{ \App\Models\Setting::get('social_instagram', '#') }}" class="bg-pink-600 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-pink-700 transition">
+                        <a href="{{ \App\Models\Setting::get('social_instagram', '#') }}" class="bg-amber-700 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-amber-800 transition">
                             <i class="fab fa-instagram text-lg"></i>
                         </a>
-                        <a href="{{ \App\Models\Setting::get('social_youtube', '#') }}" class="bg-red-600 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-red-700 transition">
+                        <a href="{{ \App\Models\Setting::get('social_youtube', '#') }}" class="bg-amber-800 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-amber-900 transition">
                             <i class="fab fa-youtube text-lg"></i>
                         </a>
-                        <a href="{{ \App\Models\Setting::get('social_twitter', '#') }}" class="bg-sky-500 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-sky-600 transition">
+                        <a href="{{ \App\Models\Setting::get('social_twitter', '#') }}" class="bg-amber-900 text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-amber-950 transition">
                             <i class="fab fa-twitter text-lg"></i>
                         </a>
                     </div>
@@ -151,7 +151,7 @@
             
             <!-- Contact Form -->
             <div>
-                <div class="bg-gray-50 rounded-2xl p-6 lg:p-8">
+                <div class="bg-amber-50 rounded-2xl p-6 lg:p-8 border border-amber-200">
                     <h2 class="text-2xl lg:text-3xl font-heading text-gray-900 mb-2">Kirim Pesan</h2>
                     <p class="text-gray-600 mb-8">Sampaikan pertanyaan, saran, atau kritik Anda kepada kami.</p>
                     
@@ -240,12 +240,12 @@
                         </button>
                     </form>
                     
-                    <div class="mt-8 p-4 bg-blue-50 rounded-xl">
+                    <div class="mt-8 p-4 bg-amber-100 rounded-xl border border-amber-300">
                         <div class="flex items-start space-x-3">
-                            <i class="fas fa-info-circle text-blue-600 mt-1"></i>
-                            <div class="text-sm text-blue-800">
+                            <i class="fas fa-info-circle text-amber-700 mt-1"></i>
+                            <div class="text-sm text-amber-900">
                                 <p class="font-semibold mb-1">Informasi Penting:</p>
-                                <ul class="space-y-1 text-blue-700">
+                                <ul class="space-y-1 text-amber-800">
                                     <li>• Kami akan merespon dalam 24 jam</li>
                                     <li>• Untuk pemesanan urgent, hubungi WhatsApp</li>
                                     <li>• Semua data Anda akan dijaga kerahasiaannya</li>
@@ -260,7 +260,7 @@
 </section>
 
 <!-- Map Section -->
-<section class="py-20 bg-gray-50">
+<section class="py-20 bg-amber-50">
     <div class="container mx-auto px-4">
         <div class="text-center mb-12">
             <h2 class="text-3xl font-heading text-gray-900 mb-4">Lokasi Warung Kami</h2>
@@ -270,40 +270,40 @@
         </div>
         
         <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8977890739!2d107.75796659999999!3d-6.94123322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e9adf177bf8d%3A0x400454ed8b2d810!2sCinunuk%2C%20Cileunyi%2C%20Bandung%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1640000000000!5m2!1sen!2sid" 
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.5654852383404!2d107.7277170719489!3d-6.942417993057633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68c3fe481ab53b%3A0x7987ea011d96f56!2sNasi%20goreng%20Alif!5e0!3m2!1sid!2sid!4v1760066344553!5m2!1sid!2sid" 
                     width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
             </iframe>
             
             <div class="p-6">
                 <div class="grid md:grid-cols-3 gap-6">
                     <div class="text-center">
-                        <div class="bg-primary w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <div class="bg-amber-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
                             <i class="fas fa-map-marker-alt text-white"></i>
                         </div>
-                        <h3 class="font-bold text-gray-900 mb-1">Alamat</h3>
-                        <p class="text-sm text-gray-600">3P5J+24M, Cinunuk, Kec. Cileunyi, Kabupaten Bandung, Jawa Barat 40624</p>
+                        <h3 class="font-bold text-amber-900 mb-1">Alamat</h3>
+                        <p class="text-sm text-amber-700">3P5J+24M, Cinunuk, Kec. Cileunyi, Kabupaten Bandung, Jawa Barat 40624</p>
                     </div>
                     <div class="text-center">
-                        <div class="bg-green-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <div class="bg-amber-700 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
                             <i class="fas fa-car text-white"></i>
                         </div>
-                        <h3 class="font-bold text-gray-900 mb-1">Parkir</h3>
-                        <p class="text-sm text-gray-600">Tersedia parkir luas</p>
+                        <h3 class="font-bold text-amber-900 mb-1">Parkir</h3>
+                        <p class="text-sm text-amber-700">Tersedia parkir luas</p>
                     </div>
                     <div class="text-center">
-                        <div class="bg-blue-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <div class="bg-amber-800 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
                             <i class="fas fa-bus text-white"></i>
                         </div>
-                        <h3 class="font-bold text-gray-900 mb-1">Transportasi</h3>
-                        <p class="text-sm text-gray-600">Dekat halte TransJakarta</p>
+                        <h3 class="font-bold text-amber-900 mb-1">Transportasi</h3>
+                        <p class="text-sm text-amber-700">Dekat halte TransJakarta</p>
                     </div>
                 </div>
             </div>
         </div>
         
         <div class="text-center mt-8">
-            <a href="https://maps.google.com/maps?q=3P5J%2B24M%2C+Cinunuk%2C+Kec.+Cileunyi%2C+Kabupaten+Bandung%2C+Jawa+Barat+40624" target="_blank" 
-               class="inline-flex items-center bg-primary text-white px-6 py-3 rounded-xl hover:bg-secondary transition font-semibold">
+            <a href="https://maps.app.goo.gl/jNqCQQS5cCTXEioA7" target="_blank" 
+               class="inline-flex items-center bg-amber-700 text-white px-6 py-3 rounded-xl hover:bg-amber-800 transition font-semibold">
                 <i class="fas fa-directions mr-2"></i>
                 Dapatkan Petunjuk Arah
             </a>

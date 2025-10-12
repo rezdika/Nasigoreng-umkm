@@ -39,14 +39,9 @@ class HomeController extends Controller
             ->take(6)
             ->get();
         
-        // Homepage statistics
-        $stats = [
-            'total_products' => Product::where('is_available', true)->count(),
-            'total_categories' => Category::where('is_active', true)->count(),
-            'years_experience' => now()->year - 1995,
-            'happy_customers' => '1000+' // This could be from orders table
-        ];
         
-        return view('home', compact('categories', 'featuredProducts', 'stats'));
+
+        
+        return view('home', compact('categories', 'featuredProducts'));
     }
 }

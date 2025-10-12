@@ -20,7 +20,7 @@
 - **Responsive Design** untuk semua device
 - **Smooth Animations** dan professional UI/UX
 
-### 👨‍💼 **Admin Features**
+### 👨💼 **Admin Features**
 - **Dashboard Analytics** dengan statistik bisnis
 - **Product Management** (CRUD operations)
 - **Order Management** dengan status tracking
@@ -46,26 +46,71 @@
 - **Admin Routes**: `/admin/*` with proper grouping
 - **API Routes**: AJAX endpoints for filtering and search
 
-## 🚀 Quick Start
+## 🚀 Installation Guide
 
-### **Installation**
+### **Prerequisites**
+- PHP 8.3 or higher
+- Composer
+- Node.js & NPM
+- MySQL 8.0
+- Git
+
+### **Step 1: Clone Repository**
 ```bash
-# Clone repository
-git clone [repository-url]
+git clone https://github.com/your-username/nasigoreng-umkm.git
 cd nasigoreng-umkm
+```
 
-# Install dependencies
+### **Step 2: Install Dependencies**
+```bash
+# Install PHP dependencies
 composer install
+
+# Install Node.js dependencies
 npm install
+```
 
-# Environment setup
+### **Step 3: Environment Configuration**
+```bash
+# Copy environment file
 cp .env.example .env
+
+# Generate application key
 php artisan key:generate
+```
 
-# Database setup
+### **Step 4: Database Setup**
+```bash
+# Create database (MySQL)
+mysql -u root -p
+CREATE DATABASE nasigoreng_umkm;
+exit
+
+# Update .env file with your database credentials:
+# DB_DATABASE=nasigoreng_umkm
+# DB_USERNAME=your_username
+# DB_PASSWORD=your_password
+
+# Run migrations and seeders
 php artisan migrate:fresh --seed
+```
 
-# Start development server
+### **Step 5: Storage Link**
+```bash
+# Create symbolic link for file uploads
+php artisan storage:link
+```
+
+### **Step 6: Build Assets**
+```bash
+# Compile CSS and JS assets
+npm run build
+# or for development
+npm run dev
+```
+
+### **Step 7: Start Development Server**
+```bash
 php artisan serve
 ```
 
@@ -73,49 +118,19 @@ php artisan serve
 - **Website**: `http://localhost:8000`
 - **Admin Panel**: `http://localhost:8000/admin`
 
- Screenshots
+### **Default Admin Credentials**
+- **Email**: admin@nasigoreng.com
+- **Password**: admin123
 
-Frontend
-- ✅ Modern homepage with hero section
-- ✅ Professional menu with filtering
-- ✅ About page with company story
-- ✅ Contact page with Google Maps
-- ✅ Order system with cart
+### **Troubleshooting**
+```bash
+# Clear cache if needed
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
 
-### Admin Panel
-- ✅ Dashboard with statistics
-- ✅ Product management
-- ✅ Order tracking
-- ✅ Professional sidebar navigation
+# Fix permissions (Linux/Mac)
+sudo chmod -R 775 storage bootstrap/cache
+```
 
-## 🎨 Design System
-
-- **Color Scheme**: Teal/Cyan gradient theme
-- **Typography**: Clean and readable fonts
-- **Components**: Reusable partials system
-- **Icons**: FontAwesome integration
-- **Animations**: Smooth transitions
-
-
-## 🛠️ Tech Stack
-
-- **Backend**: Laravel 12, PHP 8.3, MySQL
-- **Frontend**: Blade Templates, Tailwind CSS, Vanilla JavaScript
-- **Tools**: Composer, NPM, Artisan CLI
-
-## 🎯 Project Goals
-
-1. **Digitalisasi UMKM** - Transform traditional business to digital
-2. **Professional UX** - Modern and user-friendly interface
-3. **Mobile-First** - Responsive design for all devices
-4. **Easy Management** - Simple admin panel for business owners
-5. **Scalable Architecture** - Clean code structure for future enhancements
-
-## 📈 Future Roadmap
-
-- [ ] Payment Gateway Integration
-- [ ] Email Notifications
-- [ ] Customer Reviews System
-- [ ] Inventory Management
-- [ ] Sales Analytics
-- [ ] PWA Implementation

@@ -215,3 +215,20 @@ Route::get('/debug-orders', function() {
         })
     ];
 })->middleware('auth');
+
+// Debug profile route
+Route::get('/debug-profile', function() {
+    $user = auth()->user();
+    if (!$user) return 'Not logged in';
+    
+    return [
+        'user_id' => $user->id,
+        'user_name' => $user->name,
+        'user_email' => $user->email,
+        'user_phone' => $user->phone,
+        'user_address' => $user->address,
+        'user_avatar' => $user->avatar,
+        'avatar_url' => $user->avatar_url,
+        'fillable_fields' => $user->getFillable()
+    ];
+})->middleware('auth');

@@ -21,6 +21,8 @@ class ProfileController extends Controller
     public function update(Request $request)
     {
         try {
+            \Log::info('Profile update started', ['user_id' => auth()->id(), 'data' => $request->all()]);
+            
             $request->validate([
                 'name' => 'required|string|max:255',
                 'phone' => 'nullable|string|max:20',
@@ -31,7 +33,10 @@ class ProfileController extends Controller
             $user = auth()->user();
             $data = $request->only(['name', 'phone', 'address']);
             
+            \Log::info('Data to update', ['data' => $data]);
+            
             if ($request->hasFile('avatar')) {
+                \Log::info('Avatar file detected');
                 // Delete old avatar if exists
                 if ($user->avatar && Storage::exists('public/' . $user->avatar)) {
                     Storage::delete('public/' . $user->avatar);
@@ -40,15 +45,19 @@ class ProfileController extends Controller
                 // Store new avatar
                 $avatarPath = $request->file('avatar')->store('avatars', 'public');
                 $data['avatar'] = $avatarPath;
+                \Log::info('Avatar stored', ['path' => $avatarPath]);
             }
             
-            $user->update($data);
+            $result = $user->update($data);
+            \Log::info('Update result', ['success' => $result]);
 
             return redirect()->route('profile.show')->with('success', 'Profile berhasil diperbarui!');
             
         } catch (\Illuminate\Validation\ValidationException $e) {
+            \Log::error('Validation error', ['errors' => $e->errors()]);
             return redirect()->back()->withErrors($e->errors())->withInput();
         } catch (\Exception $e) {
+            \Log::error('Profile update error', ['message' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
             return redirect()->back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage())->withInput();
         }
     }

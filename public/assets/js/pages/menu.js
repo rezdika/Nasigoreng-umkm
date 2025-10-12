@@ -335,9 +335,9 @@ function sortMenu() {
     
     categorySections.forEach(section => {
         const menuItems = Array.from(section.querySelectorAll('.menu-item'));
-        const container = section.querySelector('.swiper-wrapper');
+        const container = section.querySelector('.grid');
         
-        if (!container) return;
+        if (!container || menuItems.length === 0) return;
         
         menuItems.sort((a, b) => {
             switch(sortValue) {
@@ -347,11 +347,16 @@ function sortMenu() {
                     return parseInt(a.dataset.price) - parseInt(b.dataset.price);
                 case 'price-high':
                     return parseInt(b.dataset.price) - parseInt(a.dataset.price);
+                case 'popular':
+                    // Sort by name as fallback for popular (you can implement actual popularity logic)
+                    return a.dataset.name.localeCompare(b.dataset.name);
                 default:
                     return 0;
             }
         });
         
+        // Clear container and re-append sorted items
+        container.innerHTML = '';
         menuItems.forEach(item => container.appendChild(item));
     });
 }

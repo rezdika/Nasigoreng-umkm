@@ -67,13 +67,9 @@
                                    class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-secondary">
                             <p class="text-xs text-gray-500 mt-1">JPG, PNG, GIF maksimal 2MB</p>
                             @if(auth()->user()->avatar)
-                                <form action="{{ route('profile.avatar.remove') }}" method="POST" class="mt-2" onsubmit="return confirm('Yakin ingin menghapus foto profile?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-800 text-sm">
-                                        <i class="fas fa-trash mr-1"></i>Hapus Foto
-                                    </button>
-                                </form>
+                                <button type="button" onclick="removeAvatar()" class="text-red-600 hover:text-red-800 text-sm mt-2">
+                                    <i class="fas fa-trash mr-1"></i>Hapus Foto
+                                </button>
                             @endif
                             @error('avatar')
                                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -120,7 +116,7 @@
                 </div>
                 
                 <div class="mt-8 flex gap-4">
-                    <button type="submit" class="flex-1 bg-primary text-white py-3 rounded-xl font-semibold hover:bg-secondary transition" onclick="console.log('Form submitted')">
+                    <button type="submit" class="flex-1 bg-primary text-white py-3 rounded-xl font-semibold hover:bg-secondary transition">
                         <i class="fas fa-save mr-2"></i>Simpan Perubahan
                     </button>
                     <a href="{{ route('profile.show') }}" class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition text-center">
@@ -174,7 +170,37 @@ document.addEventListener('DOMContentLoaded', function() {
     if (form) {
         form.addEventListener('submit', function(e) {
             console.log('Form is being submitted...');
-            console.log('Form action:', form.action);
+        });
+    }
+});
+
+// Function to remove avatar
+function removeAvatar() {
+    if (confirm('Yakin ingin menghapus foto profile?')) {
+        // Create a temporary form for DELETE request
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '{{ route('profile.avatar.remove') }}';
+        
+        // Add CSRF token
+        const csrfToken = document.createElement('input');
+        csrfToken.type = 'hidden';
+        csrfToken.name = '_token';
+        csrfToken.value = '{{ csrf_token() }}';
+        form.appendChild(csrfToken);
+        
+        // Add method override for DELETE
+        const methodField = document.createElement('input');
+        methodField.type = 'hidden';
+        methodField.name = '_method';
+        methodField.value = 'DELETE';
+        form.appendChild(methodField);
+        
+        // Submit form
+        document.body.appendChild(form);
+        form.submit();
+    }
+} console.log('Form action:', form.action);
             console.log('Form method:', form.method);
             
             // Check if name field is filled
